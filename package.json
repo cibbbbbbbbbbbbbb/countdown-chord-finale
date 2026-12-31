@@ -1,0 +1,1 @@
+{"name":"countdown-chord-finale","version":"1.0.0","type":"module","description":"Pick a key and mood, get a 4-chord New Year finale that lands home.","scripts":{"test":"node --test","demo":"node examples/demo.mjs"},"license":"MIT"}
