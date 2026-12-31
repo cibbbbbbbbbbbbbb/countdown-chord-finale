@@ -1,0 +1,12 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {finale,summaryText,KEYS} from "../src/finale.js";
+test("C warm ends on I",()=>{const f=finale("C","warm");assert.deepEqual(f.chords.map(c=>c.name),["Am","F","G","C"]);});
+test("G bright transposes",()=>{assert.deepEqual(finale("G","bright").chords.map(c=>c.name),["C","D","Bm","G"]);});
+test("lazy has 7ths",()=>{assert.deepEqual(finale("C","lazy").chords.map(c=>c.name),["Dm7","G7","Cmaj7"]);});
+test("all keys end on tonic name",()=>{for(const k of KEYS)assert.ok(finale(k).chords.at(-1).name.startsWith(k));});
+test("notes of Am",()=>{assert.deepEqual(finale("C").chords[0].notes,["A","C","E"]);});
+test("copy text",()=>{assert.match(summaryText("C","warm"),/Am → F → G → C/);});
+test("bad key throws",()=>assert.throws(()=>finale("H")));
+test("bad style throws",()=>assert.throws(()=>finale("C","x")));
+test("chord counts by style",()=>{assert.equal(finale("Eb","warm").chords.length,4);assert.equal(finale("Eb","bright").chords.length,4);assert.equal(finale("Eb","lazy").chords.length,3);});
+test("Eb warm",()=>{assert.deepEqual(finale("Eb","warm").chords.map(c=>c.name),["Cm","Ab","Bb","Eb"]);});
